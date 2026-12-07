@@ -1,7 +1,5 @@
 package io.github.redox7500.project2;
 
-import io.github.redox7500.testutil.TestHarness;
-
 /** This is what my dictionaries will extend, which implements {@link io.github.redox7500.project2.Project2Queue Project2Queue}
  * <br>
  * Right now it only forces toString() implementations.
