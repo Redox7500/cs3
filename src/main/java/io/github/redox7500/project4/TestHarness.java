@@ -34,13 +34,68 @@ public class TestHarness {
         printGreatGrandparents(bst.root());
         System.out.println();
         System.out.println();
+
+        System.out.printf("received height(): %d\n", bst.height());
+        System.out.printf("expected height(): %d\n", 11);
     }
 
-    public static void printGrandkidsOfThrees(BSTNode<Integer, Integer> rt) {
-        // YOUR CODE HERE
+    public static void printGrandkidsOfThrees(BSTNode<?, Integer> rt) {
+        if (rt.element() % 3 == 0)      rt.printGrandkids();
+        if (rt.left () != null) printGrandkidsOfThrees(rt.left ());
+        if (rt.right() != null) printGrandkidsOfThrees(rt.right());
     }
 
-    public static void printGreatGrandparents(BSTNode rt) {
-        // YOUR CODE HERE
+    public static void printGreatGrandparents(BSTNode<?, ?> rt) {
+        // int greatGrandchildCount = 0;
+        // if (rt.left () != null) {
+        //     if (rt.left ().left () != null) {
+        //         if (rt.left ().left ().left () != null) greatGrandchildCount++;
+        //         if (rt.left ().left ().right() != null) greatGrandchildCount++;
+        //     }
+        //     if (rt.left ().right() != null) {
+        //         if (rt.left ().right().left () != null) greatGrandchildCount++;
+        //         if (rt.left ().right().right() != null) greatGrandchildCount++;
+        //     }
+        // }
+        // if (rt.right() != null) {
+        //     if (rt.right().left () != null) {
+        //         if (rt.right().left ().left () != null) greatGrandchildCount++;
+        //         if (rt.right().left ().right() != null) greatGrandchildCount++;
+        //     }
+        //     if (rt.right().right() != null) {
+        //         if (rt.right().right().left () != null) greatGrandchildCount++;
+        //         if (rt.right().right().right() != null) greatGrandchildCount++;
+        //     }
+        // }
+        // // i could make it skip right after adding with another condition but eh
+        // if (greatGrandchildCount >= 4) {
+        //     System.out.print(rt.element());
+        // }
+
+        // wild
+        if ((((rt.left () != null)? (
+            ((rt.left ().left () != null)? (
+                ((rt.left ().left ().left () != null)? 1 : 0) +
+                ((rt.left ().left ().right() != null)? 1 : 0)
+            ) : 0) +
+            ((rt.left ().right() != null)? (
+                ((rt.left ().right().left () != null)? 1 : 0) +
+                ((rt.left ().right().right() != null)? 1 : 0)
+            ) : 0)
+        ) : 0) + ((rt.right() != null)? (
+            ((rt.right().left () != null)? (
+                ((rt.right().left ().left () != null)? 1 : 0) +
+                ((rt.right().left ().right() != null)? 1 : 0)
+            ) : 0) +
+            ((rt.right().right() != null)? (
+                ((rt.right().right().left () != null)? 1 : 0) +
+                ((rt.right().right().right() != null)? 1 : 0)
+            ) : 0)
+        ) : 0)) >= 4) {
+            System.out.printf("%s ", rt.element());
+        }
+
+        if (rt.left () != null) printGreatGrandparents(rt.left ());
+        if (rt.right() != null) printGreatGrandparents(rt.right());
     }
 }

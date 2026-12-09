@@ -87,4 +87,29 @@ class BSTNode<Key, E> implements BinNode<E> {
     public boolean isLeaf() {
         return (left == null) && (right == null);
     }
+
+    public int height() {
+        return 1 + Math.max(
+            (this.left  != null)? this.left .height() : 0,
+            (this.right != null)? this.right.height() : 0
+        );
+    }
+
+    public void printGrandkids() {
+        // this is kinda weird ig
+        // but hey it's one print call (i could have used a string builder but that's too much, yk?)
+        System.out.print(
+            ((this.left != null)? (
+                (String)((this.left .left  != null)? this.left .left .element + " " : "") +
+                (String)((this.left .right != null)? this.left .right.element + " " : "")
+            ) : "") + ((this.right != null)? (
+                (String)((this.right.left  != null)? this.right.left .element + " " : "") +
+                (String)((this.right.right != null)? this.right.right.element + " " : "")
+            ) : "")
+            // (String)((this.left .left  != null)? this.left .left .element + " " : "") +
+            // (String)((this.left .right != null)? this.left .right.element + " " : "") +
+            // (String)((this.right.left  != null)? this.right.left .element + " " : "") +
+            // (String)((this.right.right != null)? this.right.right.element + " " : "") // idk what to do with the extra spaces here
+        );
+    }
 }

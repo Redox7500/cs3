@@ -204,4 +204,7 @@ class BST<Key extends Comparable<? super Key>, E> implements Dictionary<Key, E> 
         return out.toString();
     }
 
+    public int height() {
+        return this.root.height();
+    }
 }
