@@ -164,43 +164,28 @@ class BST<Key extends Comparable<? super Key>, E> implements Dictionary<Key, E> 
         return rt;
     }
 
-    private void printhelp(BSTNode<Key, E> rt, StringBuilder out, String padding, String pointer, boolean hasRightSibling) {
-        if (rt == null) {
-            return;
-        }
-        out.append("\n");
-        out.append(padding);
-        out.append(pointer);
-        out.append(rt.element());
+    private void appendNodeText(BSTNode<Key, E> root, boolean hasNextSibling, String padding, StringBuilder out) {
+        if (root == null) return;
 
-        StringBuilder paddingBuilder = new StringBuilder(padding);
-        if (hasRightSibling) {
-            paddingBuilder.append("│  ");
-        } else {
-            paddingBuilder.append("   ");
-        }
+        out.append('\n')
+           .append(padding)
+           .append((hasNextSibling)? "├─" : "╰─")
+           .append(root.element());
 
-        String paddingForBoth = paddingBuilder.toString();
-        String pointerForRight = "└──";
-        String pointerForLeft = (rt.right() != null) ? "├──" : "└──";
+        String newPadding = padding + ((hasNextSibling)? "│ " : "  ");
 
-        printhelp(rt.left(), out, paddingForBoth, pointerForLeft, rt.right() != null);
-        printhelp(rt.right(), out, paddingForBoth, pointerForRight, false);
+        appendNodeText(root.left (), root.right() != null, newPadding, out);
+        appendNodeText(root.right(), false,                newPadding, out);
     }
 
-
     public String toString() {
-        if (root == null)
-            return "";
+        if (this.root == null) return "";
         
-        StringBuilder out = new StringBuilder();
-        out.append(root.element());
+        StringBuilder out = new StringBuilder(this.root.element().toString());
         
-        String pointerRight = "└──";
-        String pointerLeft = (root.right() != null) ? "├──" : "└──";
+        appendNodeText(this.root.left (), this.root.right() != null, "", out);
+        appendNodeText(this.root.right(), false,                     "", out);
         
-        printhelp(root.left(), out, "", pointerLeft, root.right() != null);
-        printhelp(root.right(), out, "", pointerRight, false);
         return out.toString();
     }
 

@@ -37,6 +37,9 @@ public class TestHarness {
 
         System.out.printf("received height(): %d\n", bst.height());
         System.out.printf("expected height(): %d\n", 11);
+
+        MaxHeap<Integer> heap = new MaxHeap<>(arr, arr.length, arr.length);
+        System.out.print(heap);
     }
 
     public static void printGrandkidsOfThrees(BSTNode<?, Integer> rt) {

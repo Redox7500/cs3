@@ -5,6 +5,7 @@
 package io.github.redox7500.project4;
 
 import java.lang.Comparable;
+// import java.util.StringJoiner;
 
 /**
  * Max-heap implementation
@@ -148,5 +149,63 @@ public class MaxHeap<E extends Comparable<? super E>> {
 	A[p1] = A[p2];
 	A[p2] = temp;
   }
-  
+
+    // public String toString() {
+    //     // StringBuilder toReturn = new StringBuilder();
+
+        
+
+    //     // return toReturn.toString();
+
+    //     // return String.join(", ", this.Heap);
+
+
+    //     // i found this new thing and it seems very good here
+    //     StringJoiner toReturn = new StringJoiner(", ");
+    //     for (E element : this.Heap) toReturn.add(String.valueOf(element));
+    //     return toReturn.toString();
+    // }
+
+    // private int getLeftChildIndex(int parentIndex) {
+    //     int leftChildIndex = parentIndex * 2 + 1;
+    //     return (leftChildIndex < n)? leftChildIndex : -1;
+    // }
+
+    // private int getRightChildIndex(int parentIndex) {
+    //     int rightChildIndex = parentIndex * 2 + 2;
+    //     return (rightChildIndex < n)? rightChildIndex : -1;
+    // }
+
+    private static int getUnsafeLeftChildIndex(int parentIndex) {
+        return parentIndex * 2 + 1;
+    }
+
+    private static int getUnsafeRightChildIndex(int parentIndex) {
+        return parentIndex * 2 + 2;
+    }
+
+    private void appendNodeText(int rootIndex, boolean hasNextSibling, String padding, StringBuilder out) {
+        if (rootIndex >= this.n) return;
+
+        out.append('\n')
+           .append(padding)
+           .append((hasNextSibling)? "├─" : "╰─")
+           .append(this.Heap[rootIndex]);
+
+        String newPadding = padding + ((hasNextSibling)? "│ " : "  ");
+        
+        appendNodeText(getUnsafeLeftChildIndex (rootIndex), getUnsafeRightChildIndex(rootIndex) < this.n, newPadding, out);
+        appendNodeText(getUnsafeRightChildIndex(rootIndex), false,                                   newPadding, out);
+    }
+
+    public String toString() {
+        if (this.n == 0) return "";
+        
+        StringBuilder out = new StringBuilder(this.Heap[0].toString());
+        
+        appendNodeText(getUnsafeLeftChildIndex (0), getUnsafeRightChildIndex(0) < n, "", out);
+        appendNodeText(getUnsafeRightChildIndex(0), false,                           "", out);
+        
+        return out.toString();
+    }
 }
