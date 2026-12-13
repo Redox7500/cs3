@@ -35,8 +35,8 @@ public class TestHarness {
         System.out.println();
         System.out.println();
 
-        System.out.printf("received height(): %d\n", bst.height());
         System.out.printf("expected height(): %d\n", 11);
+        System.out.printf("received height(): %d\n", bst.height());
 
         MaxHeap<Integer> heap = new MaxHeap<>(arr, arr.length, arr.length);
         System.out.print(heap);
