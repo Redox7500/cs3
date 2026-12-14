@@ -90,7 +90,7 @@ class BSTNode<Key, E> implements BinNode<E> {
 
     public int height() {
         return 1 + Math.max(
-            (this.left  != null)? this.left .height() : 0,
+            (this.left  != null)? this.left. height() : 0,
             (this.right != null)? this.right.height() : 0
         );
     }
@@ -111,5 +111,32 @@ class BSTNode<Key, E> implements BinNode<E> {
             // (String)((this.right.left  != null)? this.right.left .element + " " : "") +
             // (String)((this.right.right != null)? this.right.right.element + " " : "") // idk what to do with the extra spaces here
         );
+    }
+
+    public void printGreatGrandparents() {
+        if ((((this.left != null)? (
+            ((this.left .left  != null)? (
+                ((this.left .left .left  != null)? 1 : 0) +
+                ((this.left .left .right != null)? 1 : 0)
+            ) : 0) +
+            ((this.left .right != null)? (
+                ((this.left .right.left  != null)? 1 : 0) +
+                ((this.left .right.right != null)? 1 : 0)
+            ) : 0)
+        ) : 0) + ((this.right != null)? (
+            ((this.right.left  != null)? (
+                ((this.right.left .left  != null)? 1 : 0) +
+                ((this.right.left .right != null)? 1 : 0)
+            ) : 0) +
+            ((this.right.right != null)? (
+                ((this.right.right.left  != null)? 1 : 0) +
+                ((this.right.right.right != null)? 1 : 0)
+            ) : 0)
+        ) : 0)) >= 4) {
+            System.out.printf("%s ", this.element());
+        }
+
+        if (this.left  != null) this.left .printGreatGrandparents();
+        if (this.right != null) this.right.printGreatGrandparents();
     }
 }

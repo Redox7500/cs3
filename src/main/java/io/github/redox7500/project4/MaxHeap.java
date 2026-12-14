@@ -12,17 +12,19 @@ import java.lang.Comparable;
  */
 public class MaxHeap<E extends Comparable<? super E>> {
 
-    private E[] Heap;   // Pointer to the heap array
-    private int size;   // Maximum size of the heap
-    private int n;      // Number of things in heap
+    private E[] array;   // Pointer to the heap array
+    private int size;    // Number of things in heap
 
     /**
      * Constructor supporting preloading of heap contents
      */
-    public MaxHeap(E[] h, int num, int max) {
-        Heap = h;
-        n = num;
-        size = max;
+    public MaxHeap(E[] array, int size, int max) {
+        this(array, size);
+    }
+
+    public MaxHeap(E[] array, int size) {
+        this.array = array.clone();
+        this.size = size;
         buildheap();
     }
 
@@ -30,50 +32,54 @@ public class MaxHeap<E extends Comparable<? super E>> {
      * @return Current size of the heap
      */
     public int heapsize() {
-        return n;
+        return this.size;
     }
 
     /**
      * @return True if pos a leaf position, false otherwise
      */
-    public boolean isLeaf(int pos) {
-        return (pos >= n / 2) && (pos < n);
+    public boolean isLeaf(int index) {
+        return (index >= this.size / 2) && (index < this.size);
     }
 
     /**
      * @return Position for left child of pos
      */
-    public int leftchild(int pos) {
-        assert pos < n / 2 : "Position has no left child";
-        return 2 * pos + 1;
+    public int leftchild(int index) {
+        assert index < this.size / 2 : "Position has no left child";
+
+        return 2 * index + 1;
     }
 
     /**
      * @return Position for right child of pos
      */
-    public int rightchild(int pos) {
-        assert pos < (n - 1) / 2 : "Position has no right child";
-        return 2 * pos + 2;
+    public int rightchild(int index) {
+        assert index < (this.size - 1) / 2 : "Position has no right child";
+
+        return 2 * index + 2;
     }
 
     /**
      * @return Position for parent
      */
-    public int parent(int pos) {
-        assert pos > 0 : "Position has no parent";
-        return (pos - 1) / 2;
+    public int parent(int index) {
+        assert index > 0 : "Position has no parent";
+
+        return (index - 1) / 2;
     }
 
     /**
      * Insert val into heap
      */
-    public void insert(E val) {
-        assert n < size : "Heap is full";
-        int curr = n++;
-        Heap[curr] = val;             // Start at end of heap
+    public void insert(E element) {
+        assert this.size < this.array.length : "Heap is full"; // something seems very unintuitive about this specific condition, idk
+
+        int curr = this.size++;
+        this.array[curr] = element; // Start at end of heap
         // Now sift up until curr's parent's key > curr's key
-        while ((curr != 0) && (Heap[curr].compareTo(Heap[parent(curr)]) > 0)) {
-            swap(Heap, curr, parent(curr));
+        while ((curr != 0) && (this.array[curr].compareTo(this.array[parent(curr)]) > 0)) {
+            swap(this.array, curr, parent(curr));
             curr = parent(curr);
         }
     }
@@ -82,7 +88,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
      * Heapify contents of Heap
      */
     public void buildheap() {
-        for (int i = n / 2 - 1; i >= 0; i--) {
+        for (int i = this.size / 2 - 1; i >= 0; i--) {
             siftdown(i);
         }
     }
@@ -90,18 +96,19 @@ public class MaxHeap<E extends Comparable<? super E>> {
     /**
      * Put element in its correct place
      */
-    private void siftdown(int pos) {
-        assert (pos >= 0) && (pos < n) : "Illegal heap position";
-        while (!isLeaf(pos)) {
-            int j = leftchild(pos);
-            if ((j < (n - 1)) && (Heap[j].compareTo(Heap[j + 1]) < 0)) {
+    private void siftdown(int index) {
+        assert (index >= 0) && (index < this.size) : "Illegal heap position";
+
+        while (!isLeaf(index)) {
+            int j = leftchild(index);
+            if ((j < (this.size - 1)) && (this.array[j].compareTo(this.array[j + 1]) < 0)) {
                 j++; // j is now index of child with greater value
             }
-            if (Heap[pos].compareTo(Heap[j]) >= 0) {
+            if (this.array[index].compareTo(this.array[j]) >= 0) {
                 return;
             }
-            swap(Heap, pos, j);
-            pos = j;  // Move down
+            swap(this.array, index, j);
+            index = j;  // Move down
         }
     }
 
@@ -109,46 +116,50 @@ public class MaxHeap<E extends Comparable<? super E>> {
      * Remove and return maximum value
      */
     public E removemax() {
-        assert n > 0 : "Removing from empty heap";
-        swap(Heap, 0, --n); // Swap maximum with last value
-        if (n != 0) // Not on last element
-        {
-            siftdown(0);   // Put new heap root val in correct place
+        assert this.size > 0 : "Removing from empty heap";
+
+        swap(this.array, 0, --this.size); // Swap maximum with last value
+        if (this.size != 0) {
+            // Not on last element
+            siftdown(0); // Put new heap root val in correct place
         }
-        return Heap[n];
+
+        return this.array[this.size];
     }
 
     /**
      * Remove and return element at specified position
      */
-    public E remove(int pos) {
-        assert (pos >= 0) && (pos < n) : "Illegal heap position";
-        if (pos == (n - 1)) {
-            n--; // Last element, no work to be done
+    public E remove(int index) {
+        assert (index >= 0) && (index < this.size) : "Illegal heap position";
+
+        if (index == (this.size - 1)) {
+            this.size--; // Last element, no work to be done
         } else {
-            swap(Heap, pos, --n); // Swap with last value
+            swap(this.array, index, --this.size); // Swap with last value
             // If we just swapped in a big value, push it up
-            while ((pos > 0) && (Heap[pos].compareTo(Heap[parent(pos)]) > 0)) {
-                swap(Heap, pos, parent(pos));
-                pos = parent(pos);
+            while ((index > 0) && (this.array[index].compareTo(this.array[parent(index)]) > 0)) {
+                swap(this.array, index, parent(index));
+                index = parent(index);
             }
-            if (n != 0) {
-                siftdown(pos); // If it is little, push down
+            if (this.size != 0) {
+                siftdown(index); // If it is little, push down
             }
         }
-        return Heap[n];
+
+        return this.array[this.size];
     }
     
     /** Swap two Objects in an array
-      @param A The array
-      @param p1 Index of one Object in A
-      @param p2 Index of another Object A
-  */
-  public static <E> void swap(E[] A, int p1, int p2) {
-    E temp = A[p1];
-	A[p1] = A[p2];
-	A[p2] = temp;
-  }
+        @param A The array
+        @param p1 Index of one Object in A
+        @param p2 Index of another Object A
+    */
+    public static <E> void swap(E[] A, int p1, int p2) {
+        E temp = A[p1];
+        A[p1] = A[p2];
+        A[p2] = temp;
+    }
 
     // public String toString() {
     //     // StringBuilder toReturn = new StringBuilder();
@@ -185,26 +196,26 @@ public class MaxHeap<E extends Comparable<? super E>> {
     }
 
     private void appendNodeText(int rootIndex, boolean hasNextSibling, String padding, StringBuilder out) {
-        if (rootIndex >= this.n) return;
+        if (rootIndex >= this.size) return;
 
         out.append('\n')
            .append(padding)
            .append((hasNextSibling)? "├─" : "╰─")
-           .append(this.Heap[rootIndex]);
+           .append(this.array[rootIndex]);
 
         String newPadding = padding + ((hasNextSibling)? "│ " : "  ");
         
-        appendNodeText(getUnsafeLeftChildIndex (rootIndex), getUnsafeRightChildIndex(rootIndex) < this.n, newPadding, out);
-        appendNodeText(getUnsafeRightChildIndex(rootIndex), false,                                   newPadding, out);
+        appendNodeText(getUnsafeLeftChildIndex (rootIndex), getUnsafeRightChildIndex(rootIndex) < this.size, newPadding, out);
+        appendNodeText(getUnsafeRightChildIndex(rootIndex), false,                                           newPadding, out);
     }
 
     public String toString() {
-        if (this.n == 0) return "";
+        if (this.size == 0) return "";
         
-        StringBuilder out = new StringBuilder(this.Heap[0].toString());
+        StringBuilder out = new StringBuilder(this.array[0].toString());
         
-        appendNodeText(getUnsafeLeftChildIndex (0), getUnsafeRightChildIndex(0) < n, "", out);
-        appendNodeText(getUnsafeRightChildIndex(0), false,                           "", out);
+        appendNodeText(getUnsafeLeftChildIndex (0), getUnsafeRightChildIndex(0) < this.size, "", out);
+        appendNodeText(getUnsafeRightChildIndex(0), false,                                   "", out);
         
         return out.toString();
     }

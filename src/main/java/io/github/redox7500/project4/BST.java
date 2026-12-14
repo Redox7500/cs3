@@ -190,6 +190,6 @@ class BST<Key extends Comparable<? super Key>, E> implements Dictionary<Key, E> 
     }
 
     public int height() {
-        return this.root.height();
+        return (this.root != null)? this.root.height() : 0;
     }
 }
