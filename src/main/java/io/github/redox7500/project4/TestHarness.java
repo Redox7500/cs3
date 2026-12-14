@@ -83,21 +83,6 @@ public class TestHarness {
         System.out.printf("maxHeap.remove(%d): %d\n", maxHeap.heapsize() - 1, maxHeap.remove(maxHeap.heapsize() - 1));
         System.out.printf("\n%s\n\n", maxHeap);
 
-        // for (int i = 0; i < arr.length; i++) {
-        //     String treeBefore = maxHeap.toString();
-        //     int removed = maxHeap.remove(i);
-        //     System.out.printf("maxHeap.remove(%d): %d\n", i, removed);
-        //     maxHeap.insert(removed);
-        //     System.out.printf("maxHeap.insert(%d)\n", removed);
-        //     removed = maxHeap.remove(i);
-        //     System.out.printf("maxHeap.remove(%d): %d\n", i, removed);
-        //     maxHeap.insert(removed);
-        //     System.out.printf("maxHeap.insert(%d)\n", removed);
-        //     if (!treeBefore.equals(maxHeap.toString())) { // in vscode if you remove the .toString() the linter gives blue squiggles, that's cool
-        //         System.out.println("adhfjkahdsf");
-        //     }
-        // }
-
         System.out.print("\033[30;104m\033[K\n\033[K\nMinHeap tests\033[K\n\033[K\n\033[0m\n\n");
 
         MinHeap<Integer> minHeap = new MinHeap<>(arr, arr.length);
