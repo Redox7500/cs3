@@ -3,7 +3,7 @@ package io.github.redox7500.project4;
 import java.lang.Comparable;
 
 /**
- * Max-heap implementation.
+ * A max-heap implementation.
  * 
  * @param <E> the type of the elements in this heap
  */
@@ -125,7 +125,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
                 return;
             }
             swap(this.array, index, j);
-            index = j;  // Move down
+            index = j; // Move down
         }
     }
 
