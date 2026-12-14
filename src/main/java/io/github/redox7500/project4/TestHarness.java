@@ -1,16 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package io.github.redox7500.project4;
 
-/**
- *
- * @author mbeck
- */
 // just a note about these, i haven't put a lot of information for an outsider to understand these tests,
 // but i can understand them very well because i've been working with this project, and i hope that is good enough :)
 // (you can probably understand the exact meanings of these tests after just looking at it for a few seconds though)
+/**
+ * A test harness for testing the
+ * {@link io.github.redox7500.project4.BST BST}, 
+ * {@link io.github.redox7500.project4.MaxHeap MaxHeap}, and 
+ * {@link io.github.redox7500.project4.MinHeap MinHeap} classes.
+ */
 public class TestHarness {
 
     public static void main(String[] args) {
@@ -42,7 +40,6 @@ public class TestHarness {
         System.out.printf("received height(): %d\n", bst.height());
 
         for (int i = 0; i < arr.length; i++) {
-            // bst.removeAny();
             System.out.printf("bst.removeAny(): %d", bst.removeAny());
             if (i >= arr.length - 20) {
                 System.out.printf("\n%s\n", bst);
@@ -54,9 +51,7 @@ public class TestHarness {
                 printGreatGrandparents(bst.root());
             }
             System.out.print("\n\n");
-            // System.out.printf("removed %d, height() now returns %d\n", bst.removeAny(), bst.height());
         }
-        // System.out.println("the last one should be 0, because every item in the binary search tree has been removed");
 
         MaxHeap<Integer> maxHeap = new MaxHeap<>(arr.clone(), arr.length);
         for (int i = 0; i < arr.length; i++) {
@@ -87,72 +82,44 @@ public class TestHarness {
 
     }
 
-    public static void printGrandkidsOfThrees(BSTNode<?, Integer> rt) {
-        if (rt == null) {
+    /**
+     * Performs a pre-order traversal of the BST given and prints the element of every node whose grandparent has an element that is a multiple of three.
+     * 
+     * @param root the root node of a BST storing integer elemets
+     */
+    public static void printGrandkidsOfThrees(BSTNode<?, Integer> root) {
+        if (root == null) {
             return;
         }
 
-        if (rt.element() % 3 == 0) rt.printGrandkids();
-        printGrandkidsOfThrees(rt.left ());
-        printGrandkidsOfThrees(rt.right());
+        if (root.element() % 3 == 0) {
+            // this is kinda weird ig
+            // but hey it's one print call (i could have used a string builder but that's too much, yk?)
+            System.out.print(
+                ((root.left() != null)? (
+                    (String)((root.left ().left () != null)? root.left ().left ().element() + " " : "") +
+                    (String)((root.left ().right() != null)? root.left ().right().element() + " " : "")
+                ) : "") + ((root.right() != null)? (
+                    (String)((root.right().left () != null)? root.right().left ().element() + " " : "") +
+                    (String)((root.right().right() != null)? root.right().right().element() + " " : "")
+                ) : "")
+            );
+        }
+        
+        printGrandkidsOfThrees(root.left ());
+        printGrandkidsOfThrees(root.right());
     }
 
-    public static void printGreatGrandparents(BSTNode<?, ?> rt) {
-        // int greatGrandchildCount = 0;
-        // if (rt.left () != null) {
-        //     if (rt.left ().left () != null) {
-        //         if (rt.left ().left ().left () != null) greatGrandchildCount++;
-        //         if (rt.left ().left ().right() != null) greatGrandchildCount++;
-        //     }
-        //     if (rt.left ().right() != null) {
-        //         if (rt.left ().right().left () != null) greatGrandchildCount++;
-        //         if (rt.left ().right().right() != null) greatGrandchildCount++;
-        //     }
-        // }
-        // if (rt.right() != null) {
-        //     if (rt.right().left () != null) {
-        //         if (rt.right().left ().left () != null) greatGrandchildCount++;
-        //         if (rt.right().left ().right() != null) greatGrandchildCount++;
-        //     }
-        //     if (rt.right().right() != null) {
-        //         if (rt.right().right().left () != null) greatGrandchildCount++;
-        //         if (rt.right().right().right() != null) greatGrandchildCount++;
-        //     }
-        // }
-        // // i could make it skip right after adding with another condition but eh
-        // if (greatGrandchildCount >= 4) {
-        //     System.out.print(rt.element());
-        // }
-
-        // // wild
-        // if ((((rt.left () != null)? (
-        //     ((rt.left ().left () != null)? (
-        //         ((rt.left ().left ().left () != null)? 1 : 0) +
-        //         ((rt.left ().left ().right() != null)? 1 : 0)
-        //     ) : 0) +
-        //     ((rt.left ().right() != null)? (
-        //         ((rt.left ().right().left () != null)? 1 : 0) +
-        //         ((rt.left ().right().right() != null)? 1 : 0)
-        //     ) : 0)
-        // ) : 0) + ((rt.right() != null)? (
-        //     ((rt.right().left () != null)? (
-        //         ((rt.right().left ().left () != null)? 1 : 0) +
-        //         ((rt.right().left ().right() != null)? 1 : 0)
-        //     ) : 0) +
-        //     ((rt.right().right() != null)? (
-        //         ((rt.right().right().left () != null)? 1 : 0) +
-        //         ((rt.right().right().right() != null)? 1 : 0)
-        //     ) : 0)
-        // ) : 0)) >= 4) {
-        //     System.out.printf("%s ", rt.element());
-        // }
-
-        // if (rt.left () != null) printGreatGrandparents(rt.left ());
-        // if (rt.right() != null) printGreatGrandparents(rt.right());
-        if (rt == null) {
+    /**
+     * Performs a pre-order traversal of the BST given and prints the value of every node that has at least four great-grandchildren.
+     * 
+     * @param root the root node of a BST
+     */
+    public static void printGreatGrandparents(BSTNode<?, ?> root) {
+        if (root == null) {
             return;
         }
 
-        rt.printGreatGrandparents();
+        root.printGreatGrandparents();
     }
 }

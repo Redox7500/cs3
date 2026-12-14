@@ -1,22 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package io.github.redox7500.project4;
 
 import java.lang.Comparable;
-// import java.util.StringJoiner;
 
 /**
- * Max-heap implementation
+ * Max-heap implementation.
+ * 
+ * @param <E> the type of the elements in this heap
  */
 public class MaxHeap<E extends Comparable<? super E>> {
 
-    private E[] array;   // Pointer to the heap array
-    private int size;    // Number of things in heap
+    /** This heap's backing array. */
+    private E[] array;
+
+    /** The number of elements in this heap. */
+    private int size;
 
     /**
-     * Constructor supporting preloading of heap contents
+     * Constructor supporting preloading of heap contents.
      */
     public MaxHeap(E[] array, int size, int max) {
         this(array, size);
@@ -29,48 +29,63 @@ public class MaxHeap<E extends Comparable<? super E>> {
     }
 
     /**
-     * @return Current size of the heap
+     * Get the number of elements in this heap.
+     * 
+     * @return the number of elements in this heap
      */
     public int heapsize() {
         return this.size;
     }
 
     /**
-     * @return True if pos a leaf position, false otherwise
+     * Determine whether an index in this heap's backing array points to a leaf node.
+     * 
+     * @return {@code true} if the index given points to a leaf node and {@code false} otherwise
      */
     public boolean isLeaf(int index) {
         return (index >= this.size / 2) && (index < this.size);
     }
 
     /**
-     * @return Position for left child of pos
+     * Get the index of this heap's backing array that points to the left child of the element at the index given.
+     * 
+     * @param index an index of this heap's backing array
+     * @return the index of the left child of the element at the index given
      */
     public int leftchild(int index) {
-        assert index < this.size / 2 : "Position has no left child";
+        assert index < this.size / 2 : "Element at index given has no left child";
 
         return 2 * index + 1;
     }
 
     /**
-     * @return Position for right child of pos
+     * Get the index of this heap's backing array that points to the right child of the element at the index given.
+     * 
+     * @param index an index of this heap's backing array
+     * @return the index of the right child of the element at the index given
      */
     public int rightchild(int index) {
-        assert index < (this.size - 1) / 2 : "Position has no right child";
+        assert index < (this.size - 1) / 2 : "Element at index given has no right child";
 
         return 2 * index + 2;
     }
 
     /**
-     * @return Position for parent
+     * Get the index of this heap's backing array that points to the parent of the element at the index given.
+     * 
+     * @param index an index of this heap's backing array
+     * @return the index of the parent of the element at the index given
      */
     public int parent(int index) {
-        assert index > 0 : "Position has no parent";
+        assert index > 0 : "Element at index given has no parent";
 
         return (index - 1) / 2;
     }
 
     /**
-     * Insert val into heap
+     * Insert an element into this heap.
+     * 
+     * @param element the element to insert
      */
     public void insert(E element) {
         assert this.size < this.array.length : "Heap is full"; // something seems very unintuitive about this specific condition, idk
@@ -85,7 +100,7 @@ public class MaxHeap<E extends Comparable<? super E>> {
     }
 
     /**
-     * Heapify contents of Heap
+     * Heapify the backing array of this heap.
      */
     public void buildheap() {
         for (int i = this.size / 2 - 1; i >= 0; i--) {
@@ -94,7 +109,9 @@ public class MaxHeap<E extends Comparable<? super E>> {
     }
 
     /**
-     * Put element in its correct place
+     * Put the element at the given index in its correct place in the heap.
+     * 
+     * @param index the index of the element to put in place
      */
     private void siftdown(int index) {
         assert (index >= 0) && (index < this.size) : "Illegal heap position";
@@ -113,7 +130,9 @@ public class MaxHeap<E extends Comparable<? super E>> {
     }
 
     /**
-     * Remove and return maximum value
+     * Remove and return the element with the maximum value in this heap.
+     * 
+     * @return the element with the maximum value in this heap, which will be removed
      */
     public E removemax() {
         assert this.size > 0 : "Removing from empty heap";
@@ -128,7 +147,10 @@ public class MaxHeap<E extends Comparable<? super E>> {
     }
 
     /**
-     * Remove and return element at specified position
+     * Remove and return the element at the index given.
+     * 
+     * @param index the index of the element to remove
+     * @return the element at the index given
      */
     public E remove(int index) {
         assert (index >= 0) && (index < this.size) : "Illegal heap position";
@@ -150,41 +172,26 @@ public class MaxHeap<E extends Comparable<? super E>> {
         return this.array[this.size];
     }
     
-    /** Swap two Objects in an array
-        @param A The array
-        @param p1 Index of one Object in A
-        @param p2 Index of another Object A
-    */
-    public static <E> void swap(E[] A, int p1, int p2) {
-        E temp = A[p1];
-        A[p1] = A[p2];
-        A[p2] = temp;
+    /**
+     * Swap two elements of the array given.
+     * 
+     * @param <E> the type of the elements in the array given
+     * @param array the array whose items will be swapped
+     * @param index1 the first index of the swap
+     * @param index2 the second index of the swap
+     */
+    public static <E> void swap(E[] array, int index1, int index2) {
+        E temp = array[index1];
+        array[index1] = array[index2];
+        array[index2] = temp;
     }
 
+    // old toString() code for task #5
     // public String toString() {
-    //     // StringBuilder toReturn = new StringBuilder();
-
-        
-
-    //     // return toReturn.toString();
-
-    //     // return String.join(", ", this.Heap);
-
-
     //     // i found this new thing and it seems very good here
     //     StringJoiner toReturn = new StringJoiner(", ");
     //     for (E element : this.Heap) toReturn.add(String.valueOf(element));
     //     return toReturn.toString();
-    // }
-
-    // private int getLeftChildIndex(int parentIndex) {
-    //     int leftChildIndex = parentIndex * 2 + 1;
-    //     return (leftChildIndex < n)? leftChildIndex : -1;
-    // }
-
-    // private int getRightChildIndex(int parentIndex) {
-    //     int rightChildIndex = parentIndex * 2 + 2;
-    //     return (rightChildIndex < n)? rightChildIndex : -1;
     // }
 
     private static int getUnsafeLeftChildIndex(int parentIndex) {

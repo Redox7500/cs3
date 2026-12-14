@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package io.github.redox7500.project4;
 
 import java.lang.Comparable;
@@ -189,6 +185,10 @@ class BST<Key extends Comparable<? super Key>, E> implements Dictionary<Key, E> 
         return out.toString();
     }
 
+    /** Calculates the height of this tree.
+     * 
+     * @return the height of this tree (0 for an empty tree)
+     */
     public int height() {
         return (this.root != null)? this.root.height() : 0;
     }
